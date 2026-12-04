@@ -1,0 +1,4 @@
+# Configuración de pnpm para este proyecto.
+# pnpm 12 exige aprobar explícitamente los scripts de build de dependencias.
+allowBuilds:
+  esbuild: true

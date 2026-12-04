@@ -10,9 +10,9 @@ Tailwind CSS: Se ha integrado la biblioteca de utilidades CSS de Tailwind para f
 Editor Monaco: Hemos incorporado el editor de código abierto Monaco para proporcionar una experiencia de edición de código similar a la de Visual Studio Code.
 
 # Cómo Usar
-Clona este repositorio: git clone [URL del repositorio]
-Instala las dependencias: npm install
-Inicia el servidor de desarrollo: npm run dev
+Clona este repositorio: git clone https://github.com/cattho/playgroundCode.git
+Instala las dependencias: pnpm install
+Inicia el servidor de desarrollo: pnpm dev
 Abre tu navegador y visita http://localhost:3000
 ¡Ahora puedes comenzar a experimentar con HTML, CSS y JS en tiempo real!
 
@@ -37,9 +37,9 @@ Tailwind CSS: The Tailwind CSS utility library is integrated to facilitate styli
 Monaco Editor: We've incorporated the open-source Monaco code editor to provide a coding experience similar to Visual Studio Code.
 
 # How to Use
-Clone this repository: git clone [repository URL]
-Install dependencies: npm install
-Start the development server: npm run dev
+Clone this repository: git clone https://github.com/cattho/playgroundCode.git
+Install dependencies: pnpm install
+Start the development server: pnpm dev
 Open your browser and visit http://localhost:3000
 Now you can start experimenting with HTML, CSS, and JS in real-time!
 

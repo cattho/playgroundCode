@@ -1,27 +1,22 @@
-import { Editor } from "@monaco-editor/react";
+import PropTypes from "prop-types";
+import EditorPanel from "../editorSection/EditorPanel";
 
 const HtmlSection = ({ htmlCode, setHtmlCode }) => {
   return (
-    <div className='editor-container html-editor'>
-      <h3>HTML</h3>
-      <Editor
-        theme='vs-dark'
-        value={htmlCode}
-        onChange={(value) => setHtmlCode(value)}
-        defaultLanguage='html'
-        options={{
-          minimap: { enabled: false },
-          lineNumbersMinChars: 2,
-          glyphMargin: false,
-          folding: true,
-          scrollbar: {
-            horizontal: "hidden",
-            vertical: "hidden",
-          },
-        }}
-      />
-    </div>
+    <EditorPanel
+      title="HTML"
+      language="html"
+      accent="#e34c26"
+      area="html"
+      value={htmlCode}
+      onChange={setHtmlCode}
+    />
   );
+};
+
+HtmlSection.propTypes = {
+  htmlCode: PropTypes.string.isRequired,
+  setHtmlCode: PropTypes.func.isRequired,
 };
 
 export default HtmlSection;

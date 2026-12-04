@@ -1,27 +1,22 @@
-import { Editor } from "@monaco-editor/react";
+import PropTypes from "prop-types";
+import EditorPanel from "../editorSection/EditorPanel";
 
 const CssSection = ({ cssCode, setCssCode }) => {
   return (
-    <div className='editor-container css-editor'>
-      <h3>CSS</h3>
-      <Editor
-        theme='vs-dark'
-        value={cssCode}
-        onChange={(value) => setCssCode(value)}
-        defaultLanguage='css'
-        options={{
-          minimap: { enabled: false },
-          lineNumbersMinChars: 2,
-          glyphMargin: false,
-          folding: true,
-          scrollbar: {
-            horizontal: 'hidden',
-            vertical: 'hidden'
-          },
-        }}
-      />
-    </div>
+    <EditorPanel
+      title="CSS"
+      language="css"
+      accent="#3b82f6"
+      area="css"
+      value={cssCode}
+      onChange={setCssCode}
+    />
   );
+};
+
+CssSection.propTypes = {
+  cssCode: PropTypes.string.isRequired,
+  setCssCode: PropTypes.func.isRequired,
 };
 
 export default CssSection;

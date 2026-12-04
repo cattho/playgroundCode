@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Bitácora personal del proyecto (no se sube a git)
+bitacora.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
