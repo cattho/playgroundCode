@@ -101,6 +101,7 @@ btn.addEventListener("click", () => {
 });`;
 
 const AUTORUN_DELAY = 550;
+const DEFAULT_DOCUMENT = buildDocument(INITIAL_HTML, INITIAL_CSS, INITIAL_JS);
 
 function App() {
   const [htmlCode, setHtmlCode] = usePersistentState("cp:html", INITIAL_HTML);
@@ -118,15 +119,12 @@ function App() {
     setLastRun(new Date());
   }, [htmlCode, cssCode, jsCode]);
 
-  // Auto-run con debounce: evita recargar el iframe en cada tecla.
+  // Auto-run con debounce: reutiliza runNow y evita recargar en cada tecla.
   useEffect(() => {
     if (!autoRun) return undefined;
-    const timeout = setTimeout(() => {
-      setPreviewDoc(buildDocument(htmlCode, cssCode, jsCode));
-      setLastRun(new Date());
-    }, AUTORUN_DELAY);
+    const timeout = setTimeout(runNow, AUTORUN_DELAY);
     return () => clearTimeout(timeout);
-  }, [htmlCode, cssCode, jsCode, autoRun]);
+  }, [autoRun, runNow]);
 
   // Atajo de teclado: Ctrl/Cmd + Enter ejecuta al instante.
   useEffect(() => {
@@ -149,7 +147,7 @@ function App() {
     setHtmlCode(INITIAL_HTML);
     setCssCode(INITIAL_CSS);
     setJsCode(INITIAL_JS);
-    setPreviewDoc(buildDocument(INITIAL_HTML, INITIAL_CSS, INITIAL_JS));
+    setPreviewDoc(DEFAULT_DOCUMENT);
     setLastRun(new Date());
   }, [setHtmlCode, setCssCode, setJsCode]);
 

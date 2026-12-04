@@ -19,7 +19,7 @@ const RefreshIcon = () => (
 
 const IframeComponent = ({ doc, onRefresh }) => {
   return (
-    <section className="panel preview-panel panel--preview">
+    <section className="panel panel--preview">
       <header className="panel__header">
         <div className="preview-dots" aria-hidden="true">
           <span className="preview-dots__dot preview-dots__dot--red" />

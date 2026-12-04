@@ -1,5 +1,4 @@
 import PropTypes from "prop-types";
-import logo from "../assets/android-chrome-192x192.png";
 
 const PlayIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -52,7 +51,11 @@ const NavBar = ({
   return (
     <header className="app-header">
       <div className="brand">
-        <img src={logo} alt="Logo de Code Playground" className="brand__logo" />
+        <img
+          src="/android-chrome-192x192.png"
+          alt="Logo de Code Playground"
+          className="brand__logo"
+        />
         <div className="brand__text">
           <span className="brand__title">Code Playground</span>
           <span className="brand__subtitle">HTML · CSS · JS en vivo</span>

@@ -68,9 +68,16 @@ function defineTheme(monaco) {
 /**
  * Panel de editor reutilizable (HTML, CSS, JS) con cabecera de lenguaje.
  */
-const EditorPanel = ({ title, language, value, onChange, accent, area }) => {
+const EditorPanel = ({
+  title,
+  language,
+  value = "",
+  onChange,
+  accent = "#6366f1",
+  area,
+}) => {
   return (
-    <section className={`panel editor-panel${area ? ` panel--${area}` : ""}`}>
+    <section className={`panel${area ? ` panel--${area}` : ""}`}>
       <header className="panel__header">
         <span
           className="panel__dot"
@@ -86,7 +93,7 @@ const EditorPanel = ({ title, language, value, onChange, accent, area }) => {
           height="100%"
           theme={THEME_NAME}
           language={language}
-          value={value ?? ""}
+          value={value}
           onChange={(next) => onChange(next ?? "")}
           beforeMount={defineTheme}
           loading={<div className="editor-loading">Cargando editor…</div>}
@@ -104,12 +111,6 @@ EditorPanel.propTypes = {
   onChange: PropTypes.func.isRequired,
   accent: PropTypes.string,
   area: PropTypes.string,
-};
-
-EditorPanel.defaultProps = {
-  value: "",
-  accent: "#6366f1",
-  area: undefined,
 };
 
 export default EditorPanel;
